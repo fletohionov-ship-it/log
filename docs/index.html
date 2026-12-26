@@ -281,13 +281,12 @@
 
         const key = farm.farm + "|" + a.login;
         let deltaTxt = "";
-        const prev = seen[key];
-        if (typeof prev === "number" && Number.isFinite(prev)) {
+        const prev = baseline[key];
+        if (typeof prev !== "number" || minutes < prev) baselineNext[key] = minutes;
+        if (typeof prev === "number" && Number.isFinite(prev) && minutes > prev) {
           const d = minutes - prev;
-          deltaTxt = `<span class="delta${d === 0 ? " zero" : ""}">${d >= 0 ? "+" : "−"}${(Math.abs(d) / 60).toFixed(1)} ч</span>`;
+          deltaTxt = `<span class="delta" title="прирост с открытия страницы">+${(d / 60).toFixed(1)} ч</span>`;
         }
-        // baseline for the next poll in this browser; keep high-water for the delta pill
-        if (typeof prev !== "number" || minutes >= prev) seenNext[key] = minutes;
 
         return `<div class="row">
           <div class="who">
@@ -298,7 +297,7 @@
           <div class="bar-wrap">
             <div class="bar-top"><span>${escapeHtml(farm.farm)} · ${hours.toFixed(1)} / ${total.toFixed(0)} ч</span><b>${pct.toFixed(1)}%</b></div>
             <div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div>
-            <div class="bar-top" style="margin-top:5px"><span>осталось ${Math.max(0, total - hours).toFixed(1)} ч</span><span>${a.eligible ? "готово" : ""}</span></div>
+            <div class="bar-top" style="margin-top:5px"><span>осталось ${Math.max(0, total - hours).toFixed(1)} ч${a.observed_unix ? " · данные " + fmtDateTime(a.observed_unix * 1000) : ""}</span><span>${a.eligible ? "готово" : ""}</span></div>
           </div>
           <div></div>
         </div>`;
@@ -306,7 +305,7 @@
 
       cells.push(`<section class="card">
         <div class="card-head">
-          <div class="farm">🖥️ ${escapeHtml(farm.farm)} <span class="vm">${farm.farm.replace("farm", "vmware")}</span></div>
+          <div class="farm">🖥️ ${escapeHtml(farm.farm)} <span class="vm">vmware${Number(farm.farm.slice(4)) || ""}</span></div>
           <div class="card-meta">${farm.accounts.filter(a => a.valid).length} / 3 акк.</div>
         </div>
         <div class="rows">${rows}</div>
