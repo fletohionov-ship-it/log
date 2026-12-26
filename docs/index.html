@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d0e10">
-<title>VULFT — Мониторинг ферм Dota 2</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./vulft-192.png"><title>VULFT 3.0 — Мониторинг ферм Dota 2</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--lime:#d1fb54;--muted:#a2a5ad;--edge:#2c2e32;--panel:#191a1e}
@@ -127,10 +127,111 @@ a{color:var(--lime);font-weight:600;text-decoration:none}a:hover{text-decoration
 @media(max-width:760px){#quick,#meters{grid-template-columns:1fr 1fr}.quickStat svg{width:17px}.quickStat span{font-size:11px}.quickStat{padding:12px 9px}.quickStat b{font-size:16px}.tabs{gap:6px;width:100%;justify-content:space-between}.tabs button,.tabs button[aria-pressed=true]{font-size:14px;gap:3px}#count{display:none}#diagnostics{grid-template-columns:1fr}#system,#alertBox{padding:15px}.meter{padding:12px}#alertsN:not(:empty){padding:2px 4px}.tileHead{gap:7px;font-size:16px}.period button{padding:8px 10px}}
 @media(max-width:380px){.tabs button,.tabs button[aria-pressed=true]{font-size:12px}.quickStat svg{display:none}.quickStat b{font-size:15px}.tileHead{font-size:15px;padding:13px}.badge{padding:5px 6px;font-size:10px}}
 .trend{border-top:1px solid var(--edge);padding-top:14px;margin-top:18px}.spark{display:flex;gap:3px;align-items:end;height:42px;margin-top:10px}.spark span{background:var(--lime);border-radius:3px;flex:1}dialog{max-height:90dvh;overflow:auto}
+:root{--hot:#d1fb54;--mutedHot:#486606;--hue:0deg}
+body,.hero{--lime:var(--hot)}body.light{--lime:var(--mutedHot)}.light .hero{--lime:var(--hot)}
+.hero:before{filter:hue-rotate(var(--hue))}.light .fill{background:var(--mutedHot)}.period [aria-pressed=true]{background:var(--hot)}.light .brand svg{color:var(--mutedHot)}
+.sheet{padding:24px;background:var(--panel);border:1px solid var(--edge);border-radius:16px}
+#prefsBtn{color:var(--muted);padding:3px}
+.tabs{width:100%;gap:5px}.tabs button,.tabs button[aria-pressed=true]{font-size:14px;letter-spacing:0;padding:10px 12px;border-radius:10px;gap:8px}
+.tabs button[aria-pressed=true]{color:var(--lime);background:color-mix(in srgb,var(--lime) 9%,transparent)}
+.tabs svg{width:17px;height:17px}
+#count{padding:2px 6px;font-size:11px}
+nav{margin:20px 0 16px;flex-wrap:wrap;gap:16px}
+.tools{width:100%;margin:0}.search{flex:1}.search input{width:100%}
+#grid article[draggable=true] .tileHead{cursor:grab}
+#grid .over{border-color:var(--lime)}
+#grid article{position:relative}
+.more3{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;padding:10px 16px;border-top:1px solid var(--edge);width:100%}.more3 svg{width:14px}.more3 span{margin-left:auto;color:var(--lime)}
+#network{height:390px;position:relative;border:1px solid var(--edge);border-radius:15px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--lime) 6%,transparent),transparent 70%),radial-gradient(var(--edge) 1px,transparent 1px) 0 0/16px 16px;margin:20px 0 26px;overflow:hidden}
+#network>svg{width:100%;height:100%;position:absolute;inset:0;fill:none;stroke:var(--edge);stroke-width:2}
+#network .flow{stroke:var(--lime);stroke-dasharray:6 6;animation:route 3s linear infinite;opacity:.72}
+@keyframes route{to{stroke-dashoffset:-48}}
+.node,#hub{position:absolute;transform:translate(-50%,-50%);border-radius:13px;border:1px solid var(--edge);background:var(--panel);padding:13px 15px;width:min(20%,186px);display:grid;gap:8px;text-align:left}
+.node[aria-pressed=true],.node:hover{border-color:var(--lime);box-shadow:0 0 24px color-mix(in srgb,var(--lime) 10%,transparent)}
+.node small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);font-size:12px}
+.node .line{font-size:15px;font-weight:650}.node svg{color:var(--lime)}.node .badge{margin:0;justify-self:start}
+#hub{top:50%;left:50%;color:#151719;background:var(--hot);display:flex;align-items:center;justify-content:center;font-weight:700;width:auto}
+.boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
+.box3{background:color-mix(in srgb,var(--edge) 30%,transparent);border-radius:12px;padding:15px}
+.box3 b{display:block;margin-top:7px;font-size:20px;letter-spacing:-.6px;overflow-wrap:anywhere}.box3 p{margin:5px 0 0}
+.slots3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.slots3 .row{border:1px solid var(--edge);border-radius:12px;padding:13px}
+.timeRow,.heatrow,.resource{display:flex;gap:10px;align-items:center;margin:7px 0;font-size:12px}
+.timeRow button,.heatrow span,.resource>span{width:74px;flex:none;text-align:left}
+.timeRow>span{width:36px;text-align:right}.strip{display:flex;gap:1px;flex:1;height:20px;border-radius:5px;overflow:hidden}
+.band{background:var(--edge);flex:1}.band.m{background:var(--lime)}.band.u{background:#7a8dac}.band.s{background:#a388ff}.band.w{background:#e7a05d}.band.o{background:#ec6d78}.band.x{background:#666872}
+.ruler{display:flex;justify-content:space-between;margin:0 46px 8px 84px;color:var(--muted);font-size:11px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.heatrow i{flex:1;height:19px;border-radius:4px;background:var(--edge)}.heatrow{gap:4px;margin:4px 0}.heatrule{margin-right:0}
+.resource .spark{flex:1;margin:0;height:38px}.resource{margin:16px 0}.resource .spark span{opacity:.8}
+#events h3{margin:24px 0 10px}.event3{padding:14px 0;display:grid;grid-template-columns:50px 10px 88px 1fr;align-items:center;gap:10px;border-top:1px solid var(--edge)}
+.event3 i{height:8px;width:8px;border-radius:50%;background:var(--muted)}.event3.game i{background:var(--lime)}.event3.account i{background:#8cafff}.event3.issue i{background:#ea9863}
+.event3 time{font-size:13px;color:var(--muted)}.event3 button{font-weight:600;text-align:left}
+#dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:24px 0}
+#dates>span{text-align:center;color:var(--muted);font-size:12px;margin-bottom:5px}
+#dates button{border:1px solid var(--edge);height:65px;border-radius:10px;text-align:left;display:flex;justify-content:space-between;align-items:start;padding:10px}
+#dates .today{border-color:var(--lime);color:var(--lime)}#dates .picked{background:color-mix(in srgb,var(--lime) 12%,transparent)}
+#dates b{background:var(--hot);color:#151719;border-radius:5px;font-size:12px;padding:3px 7px}
+#month{font-size:16px;font-weight:600;text-transform:capitalize;min-width:135px}
+#allDates,#advice button{color:var(--lime)}
+#preferences .control{margin-top:12px;width:100%;justify-content:center}
+#palette{display:flex;gap:12px}#palette button{width:34px;height:34px;border-radius:50%;border:4px solid var(--panel)}
+#palette button[aria-pressed=true]{outline:1px solid var(--muted)}
+#performance,#resources,#timeline,#advice{border-top:1px solid var(--edge);margin-top:22px;padding-top:6px}
+#performance{margin-bottom:24px}
+#journal .choices{margin:0}
+#tvExit{display:none}
+@media(min-width:1410px){
+body:not(.tv){padding-left:207px}
+body:not(.tv) .tabs{width:207px;position:fixed;left:0;top:0;height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-start;border-right:1px solid var(--edge);background:var(--panel);z-index:4;padding:26px 15px;gap:7px}
+.tabs:before{content:'VULFT  /  3.0';font:italic 900 20px Arial;letter-spacing:-.6px;margin:1px 10px 30px;color:var(--lime)}
+.tabs:after{content:'DOTA 2  ·  100 ЧАСОВ';margin:auto 12px 0;color:var(--muted);font-size:10px;letter-spacing:1.5px}
+.tabs button,.tabs button[aria-pressed=true]{padding:14px 12px;gap:12px}
+.tabs button span{margin-left:auto}
+.wrap{width:min(94%,1490px)}
+#grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1750px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1100px){.tabs{gap:4px;justify-content:space-between}.tabs button,.tabs button[aria-pressed=true]{font-size:13px;padding:9px 8px;gap:5px}.tabs svg{display:none}.node{width:23%;padding:10px}.slots3{grid-template-columns:1fr}.box3 b{font-size:17px}}
+@media(max-width:800px){
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tabs button,.tabs button[aria-pressed=true]{padding:10px 0;justify-content:center;font-size:13px;background:var(--panel)}
+.tabs button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--lime)}
+#network{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;height:auto;padding:9px}
+#network>svg{display:none}.node,#hub{width:100%;position:static;transform:none;padding:11px;min-width:0}.node .line{font-size:13px}.node .badge{font-size:10px;padding:4px 6px}
+#hub{grid-column:span 2}.sheet{padding:14px}.box3{padding:10px}.boxes{grid-template-columns:1fr 1fr;gap:7px}
+#dates{gap:4px}#dates button{height:52px;flex-direction:column;align-items:center;padding:5px;font-size:12px}
+#dates b{font-size:10px;padding:1px 5px}
+.event3{font-size:12px;gap:6px;grid-template-columns:39px 8px 62px 1fr}.event3 time{font-size:11px}
+#journal .choices{width:100%}#journal select{width:49%}
+.timeRow,.heatrow{font-size:10px;gap:3px}.timeRow button,.heatrow span{width:52px}.strip{gap:0}.ruler{margin-left:55px;font-size:9px}
+#forecasts .item{font-size:12px;flex-wrap:wrap}#prefsBtn{padding:2px}
+#network .node:last-child{grid-column:span 2}
+#preferences h2{margin:0}
+}
+@media(max-width:430px){.tabs button,.tabs button[aria-pressed=true]{font-size:11px;letter-spacing:-.2px}.tabs{gap:3px}.status{gap:4px}#theme{display:none}.game{display:none}.hero{border-radius:15px}#count{display:none}.sheet{padding:12px}.badge{padding:4px}.heatrow{gap:2px}.heatrow i{border-radius:2px}}
+body.tv .hero,body.tv nav,body.tv footer,body.tv #prefsBtn{display:none}
+body.tv #tvExit{display:block}body.tv #grid{margin-top:15px;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}body.tv .row,body.tv .tileHead{padding:10px 12px}
+body.tv .wrap{width:97%}body.tv #quick{margin:0}body.tv .more3{display:none}
+@media(max-width:1150px){body.tv #grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){body.tv #grid{grid-template-columns:1fr}body.tv .brand,body.tv #stamp{display:none}}
+@media(prefers-reduced-motion:no-preference){.sheet:not([hidden]),#stats:not([hidden]),#system:not([hidden]){animation:intro3 .24s ease-out}@keyframes intro3{from{opacity:.4;transform:translateY(4px)}}}
+body:not(.tv):has(.tabs button:not(#farmsTab)[aria-pressed=true]) .hero{display:none}
+body:has(.tabs button:not(#farmsTab)[aria-pressed=true]) #quick{margin-top:0}
+@media(min-width:1410px){
+.tabs:before{content:'НАВИГАЦИЯ';font:600 11px "Segoe UI";letter-spacing:2px;color:var(--muted)}
+.tabs:after{content:'VULFT   /   3.0';font:italic 900 16px Arial;letter-spacing:0;color:var(--lime)}
+body:has(.tabs button:not(#farmsTab)[aria-pressed=true]) nav{margin:0 0 18px}
+}
+@media(max-width:800px){
+.tabs{grid-template-columns:repeat(12,minmax(0,1fr))}
+.tabs button{grid-column:span 3}.tabs button:nth-child(n+5){grid-column:span 4}
+}
+#machine h2,#timeline h3{scroll-margin-top:24px}
+@media(prefers-reduced-motion:no-preference){.metric dd.flash3{animation:flash3 .6s ease-out}@keyframes flash3{from{transform:translateY(3px);opacity:.45}}}
 </style>
 <header class="wrap">
 <div class="flex"><div class="brand"><svg viewBox="0 0 44 36" fill="currentColor"><path d="M0 3h11l10 18L32 3h12L24 35h-7zM15 3h12l-6 11z"/></svg>VULFT</div><div class="game"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 1l20 1 1 20-21 1zM3 4l2 5 12 12 4-4L8 5zm9 0 7 6 1-6zM5 14l-1 6 7-1z"/></svg>DOTA 2</div></div>
-<div class="status"><button id="theme" title="Сменить тему" aria-label="Сменить тему"><i data-i="sun"></i></button><span id="stamp"></span><span id="state" class="tag" role="status">Загрузка</span><button class="control" id="reload" title="Обновить сейчас" aria-label="Обновить сейчас"><i data-i="refresh"></i><span id="timer">15с</span></button></div>
+<div class="status"><button id="tvExit" class="control">Выйти из ТВ</button><button id="prefsBtn" title="Вид панели" aria-label="Вид панели"><i data-i="filter"></i></button><button id="theme" title="Сменить тему" aria-label="Сменить тему"><i data-i="sun"></i></button><span id="stamp"></span><span id="state" class="tag" role="status">Загрузка</span><button class="control" id="reload" title="Обновить сейчас" aria-label="Обновить сейчас"><i data-i="refresh"></i><span id="timer">15с</span></button></div>
 </header>
 <main class="wrap">
 <section class="hero">
@@ -144,19 +245,39 @@ a{color:var(--lime);font-weight:600;text-decoration:none}a:hover{text-decoration
 </dl>
 </section>
 <div id="notice" role="status" hidden></div>
-<section id="quick"></section><nav><div class="flex tabs"><button id="farmsTab" aria-pressed="true">Фермы <span id="count">7</span></button><button id="statsTab" aria-pressed="false">Аналитика</button><button id="systemTab" aria-pressed="false">Система</button><button id="alertsTab" aria-pressed="false">Сигналы <span id="alertsN"></span></button></div>
+<section id="quick"></section><nav><div class="flex tabs"><button id="farmsTab" aria-pressed="true"><i data-i="server"></i>Фермы <span id="count">7</span></button><button id="mapTab" aria-pressed="false"><i data-i="map"></i>Карта</button><button id="journalTab" aria-pressed="false"><i data-i="list"></i>Журнал</button><button id="statsTab" aria-pressed="false"><i data-i="chart"></i>Аналитика</button><button id="calendarTab" aria-pressed="false"><i data-i="cal"></i>Календарь</button><button id="systemTab" aria-pressed="false"><i data-i="pulse"></i>Система</button><button id="alertsTab" aria-pressed="false"><i data-i="bell"></i>Сигналы <span id="alertsN"></span></button></div>
 <div class="tools flex">
 <label class="control search"><i data-i="search"></i><input type="search" id="query" placeholder="Поиск аккаунта" aria-label="Поиск аккаунта или фермы"></label>
 <label class="control"><i data-i="filter"></i><select id="filter" aria-label="Статус"><option value="">Все статусы</option><option value="current">Текущие</option><option value="match">В матче</option><option value="active">В процессе</option><option value="done">Готово</option><option value="missing">Нет данных</option></select><i data-i="down"></i></label>
 <label class="control"><i data-i="sort"></i><select id="sort" aria-label="Сортировка ферм и аккаунтов"><option value="">По номеру</option><option value="desc">Сначала лидеры</option><option value="asc">Сначала отстающие</option></select><i data-i="down"></i></label>
 </div></nav>
+<section id="map" class="sheet" hidden>
+ <div class="split flex"><h2>Карта фермы</h2><span class="sub">Выбери машину для подробностей</span></div>
+ <div id="network"></div><div id="machine"></div>
+ <div id="timeline"></div>
+</section>
+<section id="journal" class="sheet" hidden>
+ <div class="split flex"><h2>Журнал событий</h2><div class="flex choices"><select class="control" id="eventFarm" aria-label="Ферма журнала"></select><select class="control" id="category" aria-label="Тип события"><option value="">Все события</option><option value="game">Игра</option><option value="account">Аккаунты</option><option value="issue">Проблемы</option><option value="service">Система</option></select></div></div>
+ <div id="events"></div>
+</section>
+<section id="calendar" class="sheet" hidden>
+ <div class="split flex"><h2>Календарь готовности</h2><div class="flex"><button class="control" id="backMonth" aria-label="Предыдущий месяц">‹</button><button id="month" title="К текущему месяцу"></button><button class="control" id="nextMonth" aria-label="Следующий месяц">›</button></div></div>
+ <div id="dates"></div><div id="forecasts"></div>
+</section>
+<dialog id="preferences"><div class="flex split"><h2>Вид панели</h2><button id="closePrefs" aria-label="Закрыть"><i data-i="x"></i></button></div>
+<p>Цвет интерфейса</p><div id="palette"></div>
+<p class="sub">Выбор темы и порядок ферм сохраняются на этом устройстве.</p>
+<button class="control" id="resetOrder">Вернуть порядок по номеру</button>
+<button class="control" id="paletteTheme">Светлая / тёмная тема</button><button class="control" id="tv">Режим ТВ</button>
+<button class="control" id="install" hidden>Установить приложение</button>
+</dialog>
 <section id="stats" hidden>
 <div class="flex split"><h2>Прирост часов</h2><div class="flex period"><button data-days="1" aria-pressed="true">24 часа</button><button data-days="7" aria-pressed="false">7 дней</button><button data-days="30" aria-pressed="false">30 дней</button></div></div>
 <div class="flex choices"><select class="control" id="scope" aria-label="Выбор фермы"></select><select class="control" id="player" aria-label="Выбор аккаунта"></select></div>
 <div id="summary"></div><div id="plot"></div>
 <p class="sub">Сбор идёт на хосте даже при закрытой странице. В расчёте участвуют текущие аккаунты. Если история с хоста недоступна, используются локальные замеры за последние 7 дней. Прирост между замерами учитывается в момент получения нового значения.</p>
-<div id="rating"></div><div id="matches"></div><div id="leaders"></div></section>
-<section id="system" hidden><h2>Ресурсы хоста</h2><div id="meters"></div><h2>Диагностика ферм</h2><p class="sub">Время матча показано на момент замера игрового лога. Данные старше 3 мин 30 с не используются для определения матча.</p><div id="diagnostics"></div></section>
+<div id="performance"></div><div id="rating"></div><div id="matches"></div><div id="leaders"></div></section>
+<section id="system" hidden><h2>Ресурсы хоста</h2><div id="meters"></div><h2>Диагностика ферм</h2><p class="sub">Время матча показано на момент замера игрового лога. Данные старше 3 мин 30 с не используются для определения матча.</p><div id="diagnostics"></div><div id="advice"></div><div id="resources"></div></section>
 <section id="alertBox" hidden><div class="flex split"><h2>Сигналы</h2><button class="control" id="bell"></button></div><p class="sub">Уведомления приходят при новых событиях, пока страница открыта.</p><section id="alerts"></section></section>
 <section id="grid"></section>
 <div id="empty" hidden>Ничего не найдено<br><button id="reset">Сбросить фильтры</button></div>
@@ -167,6 +288,11 @@ a{color:var(--lime);font-weight:600;text-decoration:none}a:hover{text-decoration
 'use strict';
 const $=id=>document.getElementById(id);
 const paths={
+map:'M2 5l6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15M16 6v15',
+list:'M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1',
+cal:'M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h1M7 17h1m4 0h1',
+pulse:'M2 12h5l3-9 4 18 3-9h5',
+bell:'M4 18h16l-2-4V9a6 6 0 1 0-12 0v5zM10 21h4',
 play:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M10 8l6 4-6 4Z',
 sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4',
 moon:'M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11z',
@@ -382,6 +508,7 @@ function signals(){
   else if(m.flag)warn(m.flag===2?'Состав не обновился':'Часы из кэша');
   else if(m.status==='stopped')warn('Лаунчер остановлен');
   else if(m.age>=210&&m.slot)warn('Старый игровой лог');
+  if(Array.isArray(report.stalls)&&report.stalls.includes(Number(f.id))&&m.status==='match'&&Date.now()-report.ts<600000)warn('Таймер матча остановился');
   if(m.sec>7200)warn('Матч длится больше 2 ч');
   if(m.flag)continue;
   if(m.status==='waiting')warn('Игра не запущена');
@@ -410,7 +537,7 @@ function options(id,entries){
  if(el.innerHTML!==html){el.innerHTML=html;if(entries.some(([k])=>k===old))el.value=old}
 }
 function analytics(){
- signals();
+ signals();render3();
  if(tab!=='stats')return;
  options('scope',[['','Все фермы'],...farms.map(f=>[f.id,'Ферма '+f.id])]);
  const rows=farms.filter(f=>!$('scope').value||f.id===$('scope').value).flatMap(f=>f.rows).filter(a=>a.valid);
@@ -442,7 +569,7 @@ function analytics(){
  const peak=Math.max(...buckets,1),w=1000/buckets.length,short=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
  $('plot').innerHTML=end&&!buckets.some(Boolean)?'<div style="padding:30px 0;text-align:center;background:var(--edge);border-radius:10px">Пока без прироста<br><span class="sub">'+short(start)+' — '+short(end)+'</span></div>':end?'<svg viewBox="0 0 1000 150" preserveAspectRatio="none" role="img" aria-label="Прирост по интервалам"><path stroke="var(--edge)" d="M0 1H1000M0 75H1000M0 149H1000"/>'+buckets.map((v,i)=>{
   const h=v/peak*140,t=now-span+span*i/buckets.length;
-  return '<rect fill="var(--lime)" x="'+(i*w+3)+'" y="'+(149-h)+'" width="'+(w-6)+'" height="'+(h+1)+'" rx="3"><title>'+short(t)+' · +'+precise(v)+'</title></rect>';
+  return '<rect fill="var(--lime)" x="'+(i*w+3)+'" y="'+(149-h)+'" width="'+(w-6)+'" height="'+(h+1)+'" rx="3"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./vulft-192.png"><title>'+short(t)+' · +'+precise(v)+'</title></rect>';
  }).join('')+'</svg><div class="flex split sub"><span>'+short(now-span)+'</span><span>Шаг '+(days===1?1:24)+' ч</span><span>Сейчас</span></div><p>Замеры с '+short(start)+' по '+short(end)+'</p>':'<p>Для графика нужны два снимка с разным временем.</p>';
  ratingTable(selectedRows,ranks);
  const matches=farms.filter(f=>!$('scope').value||f.id===$('scope').value).flatMap(f=>Array.isArray(f.meta.matches)?f.meta.matches.map(m=>({...m,id:f.id})):[]).filter(m=>!$('player').value||m.login===selectedRows[0]?.login).sort((a,b)=>num(b.ended_unix)-num(a.ended_unix));
@@ -461,9 +588,175 @@ document.querySelectorAll('[data-days]').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('[data-days]').forEach(b=>b.setAttribute('aria-pressed',b===btn));
  analytics();
 });
-const tabs=['farms','stats','system','alerts'];
+const group={match:'game',menu:'game',search:'game',restart:'game',switch:'account',replace:'account',ready:'account',offline:'issue',waiting:'issue',unknown:'issue',lock:'issue',gap:'issue',stall:'issue',stopped:'issue'};
+const eventLabels={first:'Мониторинг запущен',match:'Начался матч',menu:'Переход в меню',online:'Машина на связи',search:'Поиск игры',waiting:'Игра не запущена',offline:'Машина отключена',stopped:'Лаунчер остановлен',unknown:'Нет свежего статуса',restart:'Обнаружен следующий матч',switch:'Смена активного слота',replace:'Изменился состав',ready:'Достигнута цель',patch:'Обновилась версия патча',lock:'Автоочередь приостановлена',unlock:'Блокировка очереди снята',gap:'Перерыв в сборе',stall:'Игровое время не менялось 5 минут'};
+const phases={m:'Матч',u:'Меню или на связи',s:'Поиск',w:'Нет игры',o:'Отключено',x:'Неизвестно','-':'Нет замеров'};
+const dayLabel=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const timeLabel=t=>new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+const fmtMin=n=>precise(Math.round(n/60));
+let report=read('v3Report')||{},focusFarm='01',monthOffset=0,dayKey='',order=read('farmOrder')||[],dragging='',installPrompt;
+const validReport=()=>Array.isArray(report.bars)&&report.bars.length===7;
+const reportText=()=>validReport()?'Сводка за '+date(report.ts):'Ожидаем первую сводку с хоста';
+function hint(txt){return '<p class="sub">'+txt+'</p>'}
+function summaryBox(name,value,note=''){return '<div class="box3"><span class="sub">'+name+'</span><b>'+value+'</b>'+hint(note)+'</div>'}
+function totalAt(i){return Array.isArray(report.totals?.[i])?report.totals[i].map(num):[0,0,0,0,0]}
+function percent(a,b){return b?Math.round(100*a/b)+'%':'—'}
+function timeline(){
+ const base=Math.floor(report.ts/900000)*900000-95*900000;
+ if(!validReport())return hint(reportText());
+ const lines=farms.map((f,i)=>{
+  const chars=String(report.bars[i]).slice(0,96).split('');
+  return '<div class="timeRow"><button data-focus="'+f.id+'">Ферма '+f.id+'</button><div class="strip">'+chars.map((c,j)=>'<span class="band '+(Object.hasOwn(phases,c)?c:'x')+'" title="'+timeLabel(base+j*900000)+' · '+(phases[c]||'—')+'"></span>').join('')+'</div><span>'+percent(totalAt(i)[1],totalAt(i)[0])+'</span></div>';
+ }).join('');
+ return '<h3>Активность за 24 часа</h3><div class="ruler">'+[0,24,48,72,95].map(x=>'<span>'+timeLabel(base+x*900000)+'</span>').join('')+'</div>'+lines+'<div class="legend">'+['m','u','s','w','o','x','-'].map(k=>'<span><i class="band '+k+'"></i>'+phases[k]+'</span>').join('')+'</div>'+hint('Один сегмент — основной статус за 15 минут. Справа показана доля времени в матче среди известных состояний. '+reportText());
+}
+function mapPanel(){
+ const nodes=farms.map((f,i)=>{
+  const m=f.meta,x=i<4?12.5+i*25:25+(i-4)*25,y=i<4?18:82;
+  return '<button data-focus="'+f.id+'" aria-pressed="'+(f.id===focusFarm)+'" class="node" style="left:'+x+'%;top:'+y+'%"><span class="line">'+icon('server')+'Ферма '+f.id+'</span>'+(badge(m)||'<span class="sub">Ждём данные</span>')+'<small>'+escapeHtml(m.current_login||'—')+'</small></button>';
+ }).join('');
+ const links=farms.map((f,i)=>{
+  const x=i<4?125+i*250:250+(i-4)*250,y=i<4?75:325;
+  return '<path d="M500 200 H'+x+' V'+y+'" class="'+(f.meta.status==='match'?'flow':'wire')+'"/>';
+ }).join('');
+ $('network').innerHTML='<svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">'+links+'</svg><button id="hub">'+icon('server')+' Хост · '+(detailData.h?.[0]!=null?num(detailData.h[0])+'% CPU':'VULFT')+'</button>'+nodes;
+ $('hub').onclick=()=>$('systemTab').click();
+ const f=farms.find(v=>v.id===focusFarm),m=f.meta,t=totalAt(+f.id-1);
+ const matches=report.means?.[+f.id-1]||[];
+ $('machine').innerHTML='<div class="split flex"><h2>Ферма '+f.id+'</h2>'+badge(m)+'</div><div class="boxes">'+summaryBox('В игре за 24 ч',t[0]?fmtMin(t[1]):'—',percent(t[1],t[0])+' времени')+summaryBox('Вне матча',t[0]?fmtMin(t[0]-t[1]):'—','За известный период')+summaryBox('Средняя игра',matches[1]?duration(num(matches[1])):'—','Завершений за сутки · '+num(matches[0]))+summaryBox('Патч',escapeHtml(m.patch||'—'),m.dll_ready?'DLL готова':'Нет сигнала DLL')+'</div><div class="slots3">'+f.rows.map(row).join('')+'</div>';
+ $('machine').onclick=e=>{const slot=e.target.closest('[data-slot]')?.dataset.slot;if(slot){selected={id:f.id,slot,login:f.rows[slot-1].login};details(selected);$('modal').showModal()}};
+ $('timeline').innerHTML=timeline();
+}
+function journal(){
+ options('eventFarm',[['','Все фермы'],...farms.map(f=>[f.id,'Ферма '+f.id])]);
+ const log=Array.isArray(report.events)?report.events:[];
+ let lastDay='',html='';
+ for(const ev of log){
+  if(!Array.isArray(ev))continue;
+  const [t,i,kind,n]=ev,category=Object.hasOwn(group,kind)?group[kind]:'service';
+  if(!Object.hasOwn(eventLabels,kind)||($('eventFarm').value&&$('eventFarm').value!==pad(num(i)))||($('category').value&&$('category').value!==category))continue;
+  const when=num(t)*1000,label=dayLabel(when);
+  if(label!==lastDay){html+='<h3>'+label+'</h3>';lastDay=label}
+  const detail=kind==='gap'?' · '+num(n)+' мин':n&&['switch','replace','ready','match','restart','first'].includes(kind)?' · слот '+pad(num(n)):'';
+  html+='<div class="event3 '+category+'"><time>'+timeLabel(when)+'</time><i></i>'+(i?'<button data-focus="'+pad(num(i))+'">Ферма '+pad(num(i))+'</button>':'<b>Хост</b>')+'<span>'+eventLabels[kind]+detail+'</span></div>';
+ }
+ $('events').innerHTML=hint(reportText()+' · Последние события с хоста по местному времени браузера')+(html||'<p>Нет событий по выбранным условиям.</p>');
+}
+$('category').onchange=$('eventFarm').onchange=journal;
+function dkey(d){return [d.getFullYear(),d.getMonth(),d.getDate()].join('-')}
+function calendar(){
+ const today=new Date(),start=new Date(today.getFullYear(),today.getMonth()+monthOffset,1),end=new Date(start.getFullYear(),start.getMonth()+1,0),offset=(start.getDay()+6)%7;
+ $('month').textContent=start.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ const rows=farms.flatMap(f=>f.rows);
+ const forecast=rows.map(a=>({a,e:a.valid&&a.m<a.req&&a.status!=='done'?eta(a):null})).filter(v=>v.e).sort((a,b)=>a.e.finish-b.e.finish);
+ let html=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(s=>'<span>'+s+'</span>').join('')+'<div></div>'.repeat(offset);
+ for(let i=1;i<=end.getDate();i++){
+  const d=new Date(start.getFullYear(),start.getMonth(),i),key=dkey(d),n=forecast.filter(v=>dkey(new Date(v.e.finish))===key).length;
+  html+='<button data-date="'+key+'" class="'+(key===dkey(today)?'today ':'')+(dayKey===key?'picked':'')+'">'+i+(n?'<b>'+n+'</b>':'')+'</button>';
+ }
+ $('dates').innerHTML=html;
+ const selectedList=forecast.filter(v=>!dayKey||dkey(new Date(v.e.finish))===dayKey);
+ $('forecasts').innerHTML='<div class="flex split"><h3>'+(dayKey?'Прогноз на выбранный день':'Ближайшие прогнозы')+'</h3><button id="allDates">Все даты</button></div>'+hint('Готово · '+rows.filter(a=>a.status==='done').length+' &nbsp; С прогнозом · '+forecast.length+' &nbsp; Без прогноза · '+rows.filter(a=>a.status!=='done'&&!forecast.some(v=>v.a===a)).length)+(selectedList.map(({a,e})=>'<div class="item">'+accountBtn(a)+'<span>'+hours(e.rate)+' ч/сутки</span><b>'+dayLabel(e.finish)+'</b></div>').join('')||'<p>'+(forecast.length?'На этот день прогнозов нет.':'Прогноз появится после часа наблюдения с положительным приростом.')+'</p>')+hint('Оценка по темпу за доступную часть последних суток. Нажми на логин для подробностей.');
+ $('allDates').onclick=()=>{dayKey='';calendar()};
+}
+$('dates').onclick=e=>{const b=e.target.closest('[data-date]');if(b){dayKey=dayKey===b.dataset.date?'':b.dataset.date;calendar()}};
+$('forecasts').onclick=openAccount;
+for(const [id,diff] of [['backMonth',-1],['nextMonth',1],['month',0]])$(id).onclick=()=>{monthOffset=diff?monthOffset+diff:0;dayKey='';calendar()};
+function historyPanel(){
+ if(!validReport()){$('performance').innerHTML=hint(reportText());$('resources').innerHTML='';return}
+ const totals=farms.map((_,i)=>totalAt(i)),s=k=>sum(totals.map(row=>row[k]));
+ const metrics=Array.isArray(report.means)?report.means.filter(Array.isArray):[],n=sum(metrics.map(v=>num(v[0]))),avg=n?Math.round(sum(metrics.map(v=>num(v[0])*num(v[1])))/n):0;
+ const origin=Math.floor(report.ts/HOUR)*HOUR-167*HOUR,heat=Array.isArray(report.heat)?report.heat:[];
+ const heatRows=new Map();
+ heat.forEach((v,i)=>{const dt=origin+i*HOUR,k=dayLabel(dt);if(!heatRows.has(k))heatRows.set(k,Array(24).fill(null));heatRows.get(k)[new Date(dt).getHours()]=v});
+ const grid=[...heatRows].map(([label,values])=>'<div class="heatrow"><span>'+label+'</span>'+values.map((v,i)=>'<i title="'+label+' · '+pad(i)+':00 · '+(v==null?'Нет замеров':num(v)+'%')+'" style="'+(v==null?'':'background:var(--lime);opacity:'+(.13+.87*num(v)/100))+'"></i>').join('')+'</div>').join('');
+ $('performance').innerHTML='<h3>Все фермы · последние сутки</h3><div class="boxes">'+summaryBox('В матче',percent(s(1),s(0)),fmtMin(s(1))+' суммарно')+summaryBox('Вне матча',s(0)?fmtMin(s(0)-s(1)):'—','Включая меню и поиск')+summaryBox('Средняя игра',avg?duration(avg):'—','Завершений · '+n)+summaryBox('Сегодня в игре',fmtMin(s(2)),s(4)?'Вчера к этому часу · '+fmtMin(s(3)):'Нет сравнения со вчера')+'</div><h3>Доля времени в матче по часам</h3><div class="ruler heatrule"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>'+grid+hint('Ярче — больше времени в игре. Серый — нет наблюдений. Сравнение дней по времени хоста. '+reportText());
+ const hist=Array.isArray(report.hist)?report.hist:[];
+ $('resources').innerHTML='<h3>Нагрузка за 24 часа</h3>'+['CPU','RAM','GPU','GPU °C','Свободно, ГБ'].map((label,j)=>{
+  const vals=hist.map(a=>a?.[j]),peak=Math.max(1,...vals.map(num),j===4?1:100);
+  return '<div class="resource"><span>'+label+'</span><div class="spark">'+vals.map((v,i)=>'<span style="height:'+Math.max(3,100*num(v)/peak)+'%;opacity:'+(v==null?.14:1)+'" title="'+timeLabel(origin+(i+144)*HOUR)+' · '+(v==null?'—':num(v))+'"></span>').join('')+'</div></div>';
+ }).join('')+hint(report.disk==null?'Прогноз свободного места появится после суток наблюдений при снижении запаса минимум на 2 ГБ.':'При текущем расходе диск заполнится примерно через '+num(report.disk)+' дн.');
+}
+function diagnose(){
+ const reasons=[];
+ for(const [i,f] of farms.entries()){
+  const m=f.meta,t=totalAt(i);
+  let text='';
+  if(m.flag||m.status==='offline')text='Нет свежего снимка. Проверь доступность машины и сборщика.';
+  else if(m.autoqueue_locked)text='Есть блокировка очереди. Проверь, достигли ли цели все аккаунты.';
+  else if(report.stalls?.includes?.(i+1)&&m.status==='match'&&Date.now()-report.ts<600000)text='Таймер матча не менялся пять минут. Проверь игровой клиент.';
+  else if(m.status==='waiting')text='Слот активен, процесс игры отсутствует. Проверь состояние запуска.';
+  else if(m.age>=210)text='Данные игры устарели. Проверь время последней записи в журнале.';
+  else if(t[0]>=7200&&t[1]/t[0]<.3)text='Менее 30% наблюдаемого времени в игре. Посмотри смены состояний на таймлайне.';
+  if(text)reasons.push('<div class="item"><button data-focus="'+f.id+'">Ферма '+f.id+'</button><span>'+text+'</span></div>');
+ }
+ if(num(detailData.h?.[2])>=90)reasons.push('<div class="item">Диск заполнен на '+num(detailData.h[2])+'%. Проверь объём архивов и журналов.</div>');
+ $('advice').innerHTML='<h3>На что обратить внимание</h3>'+(reasons.join('')||hint(snapshot?'По доступным данным проблем не обнаружено.':'Ожидаем замеры.'));
+}
+function render3(){
+ if(tab==='map')mapPanel();
+ if(tab==='journal')journal();
+ if(tab==='calendar')calendar();
+ if(tab==='stats'||tab==='system')historyPanel();
+ if(tab==='system')diagnose();
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-focus]');if(!btn||!farms.some(f=>f.id===btn.dataset.focus))return;
+ focusFarm=btn.dataset.focus;
+ if(tab!=='map')$('mapTab').click();else mapPanel();
+ if(!btn.classList.contains('node')||innerWidth<800)$('machine').scrollIntoView({block:'center'});
+});
+const colors=[['Лайм','#d1fb54','#486606',0],['Рубин','#ff7285','#a92248',-85],['Ирис','#c3a1ff','#6a37bf',190],['Лёд','#68dfff','#066888',115]];
+function tint(i){
+ const choice=colors[i]||colors[0];
+ for(const [k,v] of Object.entries({hot:choice[1],mutedHot:choice[2],hue:choice[3]+'deg'}))document.documentElement.style.setProperty('--'+k,v);
+ $('palette').innerHTML=colors.map((c,j)=>'<button style="background:'+c[1]+'" title="'+c[0]+'" aria-label="'+c[0]+'" aria-pressed="'+(c===choice)+'" data-palette="'+j+'"></button>').join('');
+}
+tint(read('v3color')||0);
+$('palette').onclick=e=>{const k=e.target.dataset.palette;if(k){save('v3color',+k);tint(+k)}};
+$('prefsBtn').onclick=()=>$('preferences').showModal();
+$('closePrefs').onclick=()=>$('preferences').close();
+$('paletteTheme').onclick=()=>$('theme').click();
+$('resetOrder').onclick=()=>{order=[];save('farmOrder',[]);$('sort').value='';render();$('preferences').close()};
+$('tv').onclick=async()=>{
+ $('preferences').close();$('farmsTab').click();$('reset').click();document.body.classList.add('tv');
+ try{await document.documentElement.requestFullscreen()}catch{}
+};
+$('tvExit').onclick=()=>{document.body.classList.remove('tv');if(document.fullscreenElement)document.exitFullscreen()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('tv')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('tv'))$('tvExit').click()});
+$('grid').ondragstart=e=>{dragging=e.target.closest('article')?.dataset.id;if(dragging)e.dataTransfer.setData('text/plain',dragging)};
+$('grid').ondragover=e=>{if(dragging){e.preventDefault();e.target.closest('article')?.classList.add('over')}};
+$('grid').ondragleave=e=>e.target.closest('article')?.classList.remove('over');
+$('grid').ondragend=()=>{dragging='';document.querySelectorAll('.over').forEach(e=>e.classList.remove('over'))};
+$('grid').ondrop=e=>{
+ if(!dragging)return;
+ e.preventDefault();const target=e.target.closest('article')?.dataset.id;
+ if(target&&target!==dragging){
+  const keys=farms.map(f=>f.id).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  keys.splice(keys.indexOf(dragging),1);keys.splice(farms.map(f=>f.id).sort((a,b)=>order.indexOf(a)-order.indexOf(b)).indexOf(target),0,dragging);
+  order=keys;save('farmOrder',keys);$('sort').value='';render();
+ }
+ $('grid').ondragend();
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('install').hidden=true}};
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+const counters=new MutationObserver(entries=>{
+ for(const {target} of entries){
+  if(target.dataset.last!==target.textContent){
+   target.dataset.last=target.textContent;
+   target.classList.remove('flash3');void target.offsetWidth;target.classList.add('flash3')
+  }
+ }
+});
+document.querySelectorAll('.metric dd').forEach(el=>counters.observe(el,{childList:true}));
+
+const tabs=['farms', 'map', 'journal', 'stats', 'calendar', 'system', 'alerts'];
 for(const name of tabs)$(name+'Tab').onclick=()=>{
  tab=name;
+ for(const id of ['map','journal','calendar'])$(id).hidden=id!==tab;
+ if(name!=='farms')window.scrollTo(0,0);
  for(const t of tabs)$(t+'Tab').setAttribute('aria-pressed',tab===t);
  document.querySelector('.tools').hidden=$('grid').hidden=tab!=='farms';
  $('stats').hidden=tab!=='stats';$('alertBox').hidden=tab!=='alerts';$('system').hidden=tab!=='system';
@@ -510,13 +803,14 @@ function render(){
   if(sort)visible.sort((a,b)=>compare(a.valid?a.pct:null,b.valid?b.pct:null));
   return {...f,visible,score:mean(visible.filter(a=>a.valid))};
  }).filter(f=>f.visible.length);
+ if(!sort&&order.length)list.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
  if(sort)list.sort((a,b)=>compare(a.score,b.score));
  $('count').textContent=list.length;
  $('empty').hidden=!!list.length||tab!=='farms';
  const focused=document.activeElement,prev=focused.closest('article')?.dataset.id,slot=focused.dataset.slot;
  const html=list.map(f=>{
   const hide=collapsed.has(f.id);
-  return '<article data-id="'+f.id+'"><button class="tileHead" aria-expanded="'+!hide+'"><span class="server">'+icon('server')+'</span>Ферма '+f.id+(badge(f.meta)||'<small>'+f.rows.filter(a=>a.valid).length+' / '+f.rows.length+' акк.</small>')+icon('down','arrow')+'</button><div '+(hide?'hidden':'')+'>'+farmStatus(f.meta)+f.visible.map(row).join('')+'</div></article>';
+  return '<article draggable="true" data-id="'+f.id+'"><button class="tileHead" aria-expanded="'+!hide+'"><span class="server">'+icon('server')+'</span>Ферма '+f.id+(badge(f.meta)||'<small>'+f.rows.filter(a=>a.valid).length+' / '+f.rows.length+' акк.</small>')+icon('down','arrow')+'</button><div '+(hide?'hidden':'')+'>'+farmStatus(f.meta)+f.visible.map(row).join('')+'<button class="more3" data-focus="'+f.id+'">'+icon('pulse')+'Подробности <span>↗</span></button></div></article>';
  }).join('');
  if(html!==render.last){
   $('grid').innerHTML=html;render.last=html;
@@ -538,7 +832,7 @@ function details(s){
  $('info').innerHTML='<div class="eyebrow">Ферма '+a.id+' / Слот '+pad(a.slot)+'</div><h2 id="name">'+escapeHtml(a.login||'Аккаунт '+pad(a.slot))+'</h2>'+(a.valid?progress(a):'')+lines.map(([k,v])=>'<div class="detail"><span>'+k+'</span>'+v+'</div>').join('')+trend(a);
 }
 $('grid').onclick=e=>{
- const btn=e.target.closest('button');if(!btn)return;
+ const btn=e.target.closest('button');if(!btn||btn.dataset.focus)return;
  const id=btn.closest('article').dataset.id,slot=btn.dataset.slot;
  if(!slot){if(!collapsed.delete(id))collapsed.add(id);render();return}
  selected={id,slot,login:farms[Number(id)-1].rows[slot-1].login};
@@ -567,16 +861,26 @@ async function tick(){
   const res=await fetch("https://ntfy.sh/"+topic+"/json?poll=1&since=10m&ts="+Date.now(),{cache:'no-store',signal:controller.signal});
   if(!res.ok)throw Error(res.status);
   const text=await res.text();
-  let last=null,packets=[];
+  let last=null,packets=[],activity=null;
   for(const line of text.split(/\r?\n/)){
    try{
     const ev=JSON.parse(line);
     if(ev.event!=='message'||!ev.message)continue;
     const parsed=JSON.parse(ev.message);
+    if(parsed?.type==='activity3'){
+     if(stamp(parsed)>Math.max(report.ts||0,stamp(activity))&&stamp(parsed)<Date.now()+120000)activity=parsed;
+     continue;
+    }
     if(parsed?.type==='telemetry'){if(stamp(parsed)>=stamp(telemetry))telemetry=parsed;continue}
     if(usable(parsed))packets.push(parsed);
     if(usable(parsed)&&(!last?.farms?.farm01?.roster||parsed.farms?.farm01?.roster)&&stamp(parsed)<=Date.now()+120000&&(!last||stamp(parsed)>=stamp(last)))last=parsed;
    }catch{}
+  }
+  if(activity){
+   const data=await unpack(activity.data);
+   if(Array.isArray(data.bars)&&data.bars.length===7&&Array.isArray(data.events)&&Array.isArray(data.heat)){
+    report={...data,ts:stamp(activity)};save('v3Report',report);
+   }
   }
   mode=last?'ok':'empty';
   remember(packets);
