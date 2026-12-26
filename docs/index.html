@@ -227,7 +227,7 @@
   async function fetchData() {
     if (CONFIG.transport === "ntfy") {
       const topic = encodeURIComponent(CONFIG.ntfyTopic);
-      const url = "https://ntfy.sh/" + topic + "/json?poll=1&since=3m&ts=" + Date.now();
+      const url = "https://ntfy.sh/" + topic + "/json?poll=1&since=10m&ts=" + Date.now();
       const res = await fetch(url, { cache: "no-store" });
       if (!res.ok) throw new Error("ntfy HTTP " + res.status);
       const text = await res.text();
